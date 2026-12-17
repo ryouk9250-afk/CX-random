@@ -1,0 +1,584 @@
+@charset "UTF-8";
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+  color: #e6edf3;
+  line-height: 1.6;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  /* ガレージの金属板（ブラシドスチール＋傷）背景 */
+  background-color: #6b7178;
+  background-image:
+    radial-gradient(ellipse at 50% 35%, rgba(255, 255, 255, 0.14) 0%, rgba(15, 18, 22, 0.72) 100%),
+    linear-gradient(125deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.02) 38%, rgba(0, 0, 0, 0.22) 65%, rgba(255, 255, 255, 0.12) 100%),
+    repeating-linear-gradient(93deg, rgba(255, 255, 255, 0.045) 0px, rgba(255, 255, 255, 0.045) 1px, transparent 1px, transparent 4px),
+    repeating-linear-gradient(178deg, rgba(0, 0, 0, 0.07) 0px, rgba(0, 0, 0, 0.07) 1px, transparent 1px, transparent 3px),
+    repeating-linear-gradient(35deg, rgba(255, 255, 255, 0.03) 0px, rgba(255, 255, 255, 0.03) 1px, transparent 1px, transparent 8px);
+  background-attachment: fixed;
+  padding-bottom: 40px;
+}
+
+/* 金属の細かなザラつき・擦り傷オーバーレイ */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.22;
+  z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.6'/%3E%3C/svg%3E");
+}
+
+/* 最下部の黒〜白グラデーションバー（画像下部再現） */
+body::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 10px;
+  background: linear-gradient(90deg, #111 0%, #555 50%, #ddd 100%);
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* ===== 上部ガレージ装飾エリア ===== */
+.garage-banner {
+  position: relative;
+  width: 100%;
+  height: 110px;
+  overflow: hidden;
+  z-index: 1;
+  margin-bottom: 10px;
+}
+
+/* 左上の黒い縞鋼板（チェッカープレート）＋赤いライン */
+.checker-plate {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 30%;
+  min-width: 160px;
+  max-width: 340px;
+  height: 92px;
+  background-color: #0b0c0e;
+  background-image:
+    radial-gradient(ellipse 14px 6px at 18px 14px, rgba(160, 170, 180, 0.35) 0%, rgba(40, 44, 48, 0.8) 50%, transparent 72%),
+    radial-gradient(ellipse 6px 14px at 42px 32px, rgba(160, 170, 180, 0.35) 0%, rgba(40, 44, 48, 0.8) 50%, transparent 72%);
+  background-size: 56px 44px;
+  border-right: 18px solid #ef2b26;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+}
+
+/* 歯車（ギア）SVG */
+.garage-gears {
+  position: absolute;
+  top: -14px;
+  left: clamp(165px, 31%, 355px);
+  width: 170px;
+  height: 95px;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.65));
+  pointer-events: none;
+}
+
+/* 垂れ下がるチェーンSVG */
+.garage-chains {
+  position: absolute;
+  top: 0;
+  right: clamp(190px, 26%, 320px);
+  width: 66px;
+  height: 110px;
+  filter: drop-shadow(2px 4px 4px rgba(0, 0, 0, 0.7));
+  pointer-events: none;
+}
+
+/* 右上の半透明パネル＋BEYBLADE Xロゴ */
+.garage-logo-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: clamp(200px, 30%, 340px);
+  height: 100px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.08));
+  backdrop-filter: blur(2px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 14px 24px;
+}
+
+.garage-logo {
+  font-family: "Impact", "Arial Black", sans-serif;
+  font-style: italic;
+  font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+  letter-spacing: 1.5px;
+  color: #16181b;
+  text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.45);
+  user-select: none;
+}
+
+.garage-sub {
+  font-size: 0.72rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+  background: rgba(239, 43, 38, 0.85);
+  color: #fff;
+  padding: 1px 8px;
+  margin-top: 2px;
+  border-radius: 2px;
+}
+
+/* ===== メインコンテナ ===== */
+.container {
+  position: relative;
+  z-index: 2;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 18px;
+}
+
+/* ===== 結果表示ボード（作業台モニター風パネル） ===== */
+.result-board {
+  position: relative;
+  background: linear-gradient(160deg, rgba(28, 33, 39, 0.88) 0%, rgba(18, 21, 26, 0.92) 100%);
+  backdrop-filter: blur(6px);
+  border: 2px solid #7b848e;
+  border-radius: 6px;
+  padding: 64px 30px 36px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 12px 28px rgba(0, 0, 0, 0.65);
+  margin-bottom: 32px;
+}
+
+/* 四隅の金属リベット（ボルト） */
+.rivet {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #d0d7de, #57606a 70%, #222 100%);
+  border: 1px solid #1b1f24;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+.rivet.tl { top: 10px; left: 10px; }
+.rivet.tr { top: 10px; right: 10px; }
+.rivet.bl { bottom: 10px; left: 10px; }
+.rivet.br { bottom: 10px; right: 10px; }
+
+/* ボード上部の赤いワンポイントラベル */
+.board-tag {
+  position: absolute;
+  top: 12px;
+  left: 34px;
+  font-size: 0.78rem;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  color: #c9d1d9;
+  border-left: 4px solid #ef2b26;
+  padding-left: 8px;
+}
+
+/* 右上のエクスパンド切り替えスイッチ（画像の位置・デザイン準拠） */
+.expand-control {
+  position: absolute;
+  top: 20px;
+  right: 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.expand-label {
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: #e6edf3;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 66px;
+  height: 30px;
+  cursor: pointer;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* スイッチの横棒（金属レール） */
+.slider {
+  position: absolute;
+  top: 50%;
+  left: 6px;
+  right: 6px;
+  height: 10px;
+  transform: translateY(-50%);
+  background: linear-gradient(180deg, #555b62 0%, #9ba3ab 50%, #44494f 100%);
+  border: 1.5px solid #1c2128;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+/* スイッチの丸いつまみ（OFF時は水色） */
+.slider::before {
+  content: "";
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  top: 50%;
+  left: -6px;
+  transform: translateY(-50%);
+  background: radial-gradient(circle at 35% 30%, #d4edf5, #94c3d3 65%, #5b8796 100%);
+  border: 1.5px solid #222;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.7);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+/* ON時の丸いつまみ（右側・黄色） */
+.switch input:checked + .slider::before {
+  transform: translate(36px, -50%);
+  background: radial-gradient(circle at 35% 30%, #fff280, #e5c600 65%, #9c8200 100%);
+  box-shadow: 0 0 10px rgba(235, 200, 0, 0.65), 0 2px 5px rgba(0, 0, 0, 0.7);
+}
+
+/* パーツ表示行 */
+.parts-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  min-height: 198px;
+  margin-top: 15px;
+}
+
+.part-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  width: 100%;
+}
+
+.part-row.hidden {
+  display: none;
+}
+
+.part-label {
+  width: 190px;
+  text-align: right;
+  font-size: 1.15rem;
+  font-weight: bold;
+  color: #dce3ea;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
+}
+
+/* 水色の四角い部分（メタリックプレート上の水色パネル） */
+.part-box {
+  width: 265px;
+  height: 54px;
+  background: linear-gradient(180deg, #b8dde8 0%, #9ac6d4 100%);
+  border: 2px solid #39464d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  font-weight: bold;
+  color: #161d22;
+  padding: 0 12px;
+  text-align: center;
+  border-radius: 3px;
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.65),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.2),
+    0 4px 10px rgba(0, 0, 0, 0.55);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.part-box.pop {
+  transform: scale(1.04);
+  filter: brightness(1.08);
+}
+
+/* ランダム生成ボタン（工業用スイッチ風） */
+.action-area {
+  text-align: center;
+  margin-top: 32px;
+}
+
+.generate-btn {
+  background: linear-gradient(180deg, #f23d38 0%, #c41e19 100%);
+  color: #fff;
+  border: 2px solid #6b110e;
+  border-radius: 5px;
+  padding: 14px 38px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  cursor: pointer;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 5px 14px rgba(0, 0, 0, 0.6);
+  transition: filter 0.15s, transform 0.1s;
+}
+
+.generate-btn:hover {
+  filter: brightness(1.1);
+}
+
+.generate-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+/* ===== 下部：パーツ管理エリア（工具箱トレイ風） ===== */
+.manager-section {
+  position: relative;
+  background: linear-gradient(160deg, rgba(28, 33, 39, 0.88) 0%, rgba(18, 21, 26, 0.93) 100%);
+  backdrop-filter: blur(6px);
+  border: 2px solid #6e7681;
+  border-radius: 6px;
+  padding: 26px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    0 10px 24px rgba(0, 0, 0, 0.6);
+}
+
+.manager-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.manager-header h2 {
+  font-size: 1.25rem;
+  color: #f0f6fc;
+  border-left: 5px solid #ef2b26;
+  padding-left: 10px;
+}
+
+.manager-note {
+  font-size: 0.88rem;
+  color: #9ba3ab;
+  margin-bottom: 20px;
+}
+
+.secondary-btn {
+  background: linear-gradient(180deg, #3b424b 0%, #272c33 100%);
+  color: #e6edf3;
+  border: 1px solid #6e7681;
+  border-radius: 4px;
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.secondary-btn:hover {
+  background: linear-gradient(180deg, #4b535e 0%, #323841 100%);
+}
+
+.parts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+}
+
+.part-card {
+  background-color: rgba(16, 19, 24, 0.82);
+  border: 1px solid #484f58;
+  border-top: 3px solid #a8ccd7;
+  border-radius: 5px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+.part-card h3 {
+  font-size: 0.98rem;
+  color: #f0f6fc;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #30363d;
+  padding-bottom: 6px;
+}
+
+.count-badge {
+  background-color: #2c333b;
+  color: #a8ccd7;
+  border: 1px solid #4d5c62;
+  font-size: 0.78rem;
+  padding: 1px 8px;
+  border-radius: 10px;
+}
+
+.add-form {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.add-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 8px;
+  background-color: #0d1117;
+  color: #f0f6fc;
+  border: 1px solid #484f58;
+  border-radius: 4px;
+  font-size: 0.88rem;
+}
+
+.add-form input::placeholder {
+  color: #6e7681;
+}
+
+.add-form input:focus {
+  outline: none;
+  border-color: #a8ccd7;
+}
+
+.add-form button {
+  background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+  color: #fff;
+  border: 1px solid #1d4ed8;
+  border-radius: 4px;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.add-form button:hover {
+  filter: brightness(1.1);
+}
+
+.part-list {
+  list-style: none;
+  max-height: 260px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-right: 2px;
+}
+
+.part-list::-webkit-scrollbar {
+  width: 6px;
+}
+.part-list::-webkit-scrollbar-thumb {
+  background-color: #484f58;
+  border-radius: 3px;
+}
+
+.part-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #21262d;
+  border: 1px solid #30363d;
+  border-radius: 4px;
+  padding: 5px 8px;
+  font-size: 0.88rem;
+  color: #e6edf3;
+}
+
+.part-name {
+  word-break: break-word;
+  padding-right: 6px;
+}
+
+.delete-btn {
+  background: none;
+  border: none;
+  color: #f85149;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 0 5px;
+  line-height: 1;
+  border-radius: 3px;
+}
+
+.delete-btn:hover {
+  background-color: rgba(248, 81, 73, 0.18);
+}
+
+.empty-message {
+  color: #8b949e;
+  font-size: 0.85rem;
+  text-align: center;
+  padding: 12px 0;
+}
+
+/* スマホ向けレスポンシブ調整 */
+@media (max-width: 640px) {
+  .garage-banner {
+    height: 82px;
+  }
+  .checker-plate {
+    width: 42%;
+    min-width: 110px;
+    height: 70px;
+    border-right-width: 10px;
+  }
+  .garage-gears {
+    left: 36%;
+    width: 110px;
+    top: -10px;
+  }
+  .garage-chains {
+    display: none;
+  }
+  .garage-logo-panel {
+    width: 52%;
+    height: 76px;
+    padding: 10px 12px;
+  }
+  .result-board {
+    padding: 85px 16px 28px;
+  }
+  .board-tag {
+    left: 28px;
+  }
+  .expand-control {
+    top: 18px;
+    right: 22px;
+  }
+  .part-row {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .part-label {
+    width: auto;
+    text-align: center;
+    font-size: 1rem;
+  }
+  .part-box {
+    width: 100%;
+    max-width: 280px;
+  }
+}

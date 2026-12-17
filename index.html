@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BEYBLADE X CX GARAGE - ランダムカスタムメーカー</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ガレージ風の最上部装飾バナー -->
+  <div class="garage-banner" aria-hidden="true">
+    <!-- 左上：黒い縞鋼板＋赤い帯 -->
+    <div class="checker-plate"></div>
+
+    <!-- 中央左：歯車（ギア） -->
+    <svg class="garage-gears" viewBox="0 0 180 100" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="metalGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#c2c8ce" />
+          <stop offset="50%" stop-color="#6e767e" />
+          <stop offset="100%" stop-color="#2d3237" />
+        </linearGradient>
+        <linearGradient id="metalGrad2" x1="100%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#b4bac0" />
+          <stop offset="50%" stop-color="#5d646b" />
+          <stop offset="100%" stop-color="#25292e" />
+        </linearGradient>
+      </defs>
+      <!-- 右上の小さいギア -->
+      <g transform="translate(122, 22) scale(0.75)">
+        <circle cx="0" cy="0" r="34" fill="url(#metalGrad2)" stroke="#1b1f23" stroke-width="2" stroke-dasharray="10 6" />
+        <circle cx="0" cy="0" r="24" fill="url(#metalGrad1)" stroke="#222" stroke-width="1.5" />
+        <circle cx="0" cy="0" r="10" fill="#2c3136" stroke="#111" stroke-width="2" />
+      </g>
+      <!-- 左下の大きいギア -->
+      <g transform="translate(55, 42)">
+        <circle cx="0" cy="0" r="38" fill="url(#metalGrad1)" stroke="#1b1f23" stroke-width="10" stroke-dasharray="9 6" />
+        <circle cx="0" cy="0" r="30" fill="url(#metalGrad1)" stroke="#222" stroke-width="1.5" />
+        <circle cx="0" cy="0" r="18" fill="url(#metalGrad2)" stroke="#222" stroke-width="1.5" />
+        <circle cx="0" cy="0" r="9" fill="#1b1f23" />
+      </g>
+    </svg>
+
+    <!-- 右側：吊り下がる2本のチェーン -->
+    <svg class="garage-chains" viewBox="0 0 70 115" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="chainGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#3c444c" />
+          <stop offset="50%" stop-color="#d0d8e0" />
+          <stop offset="100%" stop-color="#2b3137" />
+        </linearGradient>
+      </defs>
+      <!-- 左チェーン -->
+      <g stroke="url(#chainGrad)" stroke-width="3.5" fill="none">
+        <rect x="10" y="-6" width="10" height="20" rx="5" />
+        <line x1="15" y1="8" x2="15" y2="24" stroke-width="3" />
+        <rect x="10" y="20" width="10" height="20" rx="5" />
+        <line x1="15" y1="34" x2="15" y2="50" stroke-width="3" />
+        <rect x="10" y="46" width="10" height="20" rx="5" />
+        <line x1="15" y1="60" x2="15" y2="76" stroke-width="3" />
+        <rect x="10" y="72" width="10" height="20" rx="5" />
+      </g>
+      <!-- 右チェーン -->
+      <g stroke="url(#chainGrad)" stroke-width="3.5" fill="none">
+        <rect x="42" y="2" width="10" height="20" rx="5" />
+        <line x1="47" y1="16" x2="47" y2="32" stroke-width="3" />
+        <rect x="42" y="28" width="10" height="20" rx="5" />
+        <line x1="47" y1="42" x2="47" y2="58" stroke-width="3" />
+        <rect x="42" y="54" width="10" height="20" rx="5" />
+        <line x1="47" y1="68" x2="47" y2="84" stroke-width="3" />
+        <rect x="42" y="80" width="10" height="20" rx="5" />
+      </g>
+    </svg>
+
+    <!-- 右上：半透明パネル＋ロゴ -->
+    <div class="garage-logo-panel">
+      <div class="garage-logo">BEYBLADE X</div>
+      <div class="garage-sub">CX GARAGE SYSTEM</div>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- メイン表示エリア -->
+    <section class="result-board">
+      <span class="rivet tl"></span>
+      <span class="rivet tr"></span>
+      <span class="rivet bl"></span>
+      <span class="rivet br"></span>
+      <div class="board-tag">CUSTOM LINE RANDOMIZER</div>
+
+      <!-- 右上のエクスパンド切り替えスイッチ -->
+      <div class="expand-control">
+        <span class="expand-label">エクスパンド</span>
+        <label class="switch" aria-label="エクスパンドモード切り替え">
+          <input type="checkbox" id="expandToggle">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <!-- パーツ表示エリア -->
+      <div class="parts-display">
+        <!-- 通常モード用：メインブレード -->
+        <div class="part-row" id="row-main">
+          <div class="part-label">メインブレード：</div>
+          <div class="part-box" id="result-main">メインブレード</div>
+        </div>
+
+        <!-- エクスパンドモード用：オーバーブレード -->
+        <div class="part-row hidden" id="row-over">
+          <div class="part-label">オーバーブレード：</div>
+          <div class="part-box" id="result-over">オーバーブレード</div>
+        </div>
+
+        <!-- エクスパンドモード用：メタルブレード -->
+        <div class="part-row hidden" id="row-metal">
+          <div class="part-label">メタルブレード：</div>
+          <div class="part-box" id="result-metal">メタルブレード</div>
+        </div>
+
+        <!-- 共通：アシストブレード -->
+        <div class="part-row" id="row-assist">
+          <div class="part-label">アシストブレード：</div>
+          <div class="part-box" id="result-assist">アシストブレード</div>
+        </div>
+      </div>
+
+      <!-- ランダム作成ボタン -->
+      <div class="action-area">
+        <button id="generateBtn" class="generate-btn">ランダムな組み合わせを作る</button>
+      </div>
+    </section>
+
+    <!-- 下部：パーツ閲覧・追加・削除エリア -->
+    <section class="manager-section">
+      <div class="manager-header">
+        <h2>登録パーツ管理</h2>
+        <div class="manager-actions">
+          <button id="resetDefaultBtn" class="secondary-btn">初期パーツに戻す</button>
+        </div>
+      </div>
+      <p class="manager-note">所持しているパーツに合わせて追加・削除できます（変更はブラウザに自動保存されます）。</p>
+
+      <div class="parts-grid">
+        <!-- メインブレード管理 -->
+        <div class="part-card" data-category="main">
+          <h3>メインブレード <span class="count-badge" id="count-main">0</span></h3>
+          <form class="add-form" data-category="main">
+            <input type="text" placeholder="例：ブレイブ" required>
+            <button type="submit">追加</button>
+          </form>
+          <ul class="part-list" id="list-main"></ul>
+        </div>
+
+        <!-- アシストブレード管理 -->
+        <div class="part-card" data-category="assist">
+          <h3>アシストブレード <span class="count-badge" id="count-assist">0</span></h3>
+          <form class="add-form" data-category="assist">
+            <input type="text" placeholder="例：S（スラッシュ）" required>
+            <button type="submit">追加</button>
+          </form>
+          <ul class="part-list" id="list-assist"></ul>
+        </div>
+
+        <!-- オーバーブレード管理 -->
+        <div class="part-card" data-category="over">
+          <h3>オーバーブレード <span class="count-badge" id="count-over">0</span></h3>
+          <form class="add-form" data-category="over">
+            <input type="text" placeholder="例：B（ブレイク）" required>
+            <button type="submit">追加</button>
+          </form>
+          <ul class="part-list" id="list-over"></ul>
+        </div>
+
+        <!-- メタルブレード管理 -->
+        <div class="part-card" data-category="metal">
+          <h3>メタルブレード <span class="count-badge" id="count-metal">0</span></h3>
+          <form class="add-form" data-category="metal">
+            <input type="text" placeholder="例：ブリッツ" required>
+            <button type="submit">追加</button>
+          </form>
+          <ul class="part-list" id="list-metal"></ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
