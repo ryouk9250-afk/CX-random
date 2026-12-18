@@ -463,9 +463,9 @@ body::after {
 }
 
 .add-form button {
-  background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+  background: linear-gradient(180deg, #3bf644 0%, #3ceb25 100%);
   color: #fff;
-  border: 1px solid #1d4ed8;
+  border: 1px solid #3ceb25;
   border-radius: 4px;
   padding: 6px 12px;
   font-size: 0.85rem;
